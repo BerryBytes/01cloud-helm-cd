@@ -12,9 +12,9 @@ Clear and concise description of the bug.
 
 ## Steps To Reproduce
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ## Expected Behavior
 
