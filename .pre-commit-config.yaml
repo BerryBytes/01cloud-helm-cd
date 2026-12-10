@@ -1,3 +1,8 @@
+# Files generated and managed by GitHub Spec Kit (`specify`) are excluded:
+# their content is tracked by hash in .specify/integrations/*.manifest.json and
+# is rewritten on `specify integration upgrade`. The constitution and specs/
+# are still checked.
+exclude: ^(\.specify/(scripts|templates|workflows|integrations)/|\.specify/[^/]+\.json$|\.specify/memory/\.constitution-template\.json$|\.claude/skills/speckit-)
 repos:
   # ==========================================
   # Pre-commit default hooks
