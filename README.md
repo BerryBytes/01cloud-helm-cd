@@ -1,6 +1,6 @@
 # 01cloud Helm CD
 
-[![Go Version](https://img.shields.io/badge/Go-1.14%2B-00ADD8?logo=go)](./go.mod)
+[![Go Version](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go)](./go.mod)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 
 `01cloud-helm-cd` is a Go service for managing Helm repositories and syncing chart metadata into PostgreSQL.
@@ -62,7 +62,7 @@ Running Helm repositories at scale needs more than simple index fetches. This se
 
 ### 1. Prerequisites
 
-- Go 1.14 or newer
+- Go 1.27 or newer
 - PostgreSQL 12 or newer
 - Docker (optional)
 

@@ -17,13 +17,13 @@ func (of ChartVersion) NewChartVersion(
 	schema string,
 ) *domain.ChartVersion {
 	return &domain.ChartVersion{
-		id,
-		version,
-		appVersion,
-		digest,
-		URLs,
-		readme,
-		values,
-		schema,
+		ID:         id,
+		Version:    version,
+		AppVersion: appVersion,
+		Digest:     digest,
+		URLs:       URLs,
+		Readme:     readme,
+		Values:     values,
+		Schema:     schema,
 	}
 }
