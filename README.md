@@ -1,6 +1,6 @@
 # 01cloud Helm CD
 
-[![Go Version](https://img.shields.io/badge/Go-1.14%2B-00ADD8?logo=go)](./go.mod)
+[![Go Version](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go)](./go.mod)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 
 `01cloud-helm-cd` is a Go service for managing Helm repositories and syncing chart metadata into PostgreSQL.
@@ -25,6 +25,7 @@ Running Helm repositories at scale needs more than simple index fetches. This se
 - [Run and Develop](#run-and-develop)
 - [API Overview](#api-overview)
 - [Roadmap](#roadmap)
+- [Spec-Driven Development](#spec-driven-development)
 - [Contributing](#contributing)
 - [Security](#security)
 - [Code of Conduct](#code-of-conduct)
@@ -62,7 +63,7 @@ Running Helm repositories at scale needs more than simple index fetches. This se
 
 ### 1. Prerequisites
 
-- Go 1.14 or newer
+- Go 1.27 or newer
 - PostgreSQL 12 or newer
 - Docker (optional)
 
@@ -152,6 +153,27 @@ Common headers:
 - Add OpenAPI/Swagger docs
 - Improve end-to-end test coverage
 - Add public CI status checks for community PRs
+
+## Spec-Driven Development
+
+This repository uses [GitHub Spec Kit](https://github.com/github/spec-kit) for non-trivial features.
+Project rules live in [`.specify/memory/constitution.md`](./.specify/memory/constitution.md), and the
+Claude Code skills live in `.claude/skills/`.
+
+```bash
+uv tool install specify-cli      # one-time CLI install
+specify check                    # verify tooling
+```
+
+Then, inside Claude Code at the repository root:
+
+1. `/speckit-specify <what and why>`: writes `specs/NNN-feature/spec.md`
+2. `/speckit-clarify` (optional): resolves open questions
+3. `/speckit-plan <tech choices>`: writes `plan.md`, checked against the constitution
+4. `/speckit-tasks`: writes `tasks.md`
+5. `/speckit-implement`, then `/speckit-converge`
+
+Commit `specs/` together with the code.
 
 ## Contributing
 

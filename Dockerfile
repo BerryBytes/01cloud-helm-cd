@@ -1,13 +1,13 @@
 # syntax = docker/dockerfile:experimental
 
-FROM --platform=${BUILDPLATFORM} golang:1.14 AS base
+FROM --platform=${BUILDPLATFORM} golang:1.27 AS base
 WORKDIR /src
 ENV CGO_ENABLED=0
 COPY . .
 RUN --mount=type=cache,target=/go/pkg/mod \
     go mod download
 
-FROM golang:1.14 AS build
+FROM golang:1.27 AS build
 WORKDIR /opt
 ARG TARGETOS
 ARG TARGETARCH
@@ -20,7 +20,7 @@ RUN --mount=target=. \
     --mount=type=cache,target=/root/.cache/go-build \
     mkdir /out && go test -v -coverprofile=/out/cover.out ./...
 
-FROM golangci/golangci-lint:v1.31.0-alpine AS lint-base
+FROM golangci/golangci-lint:v2.16.0-alpine AS lint-base
 
 FROM base AS lint
 RUN --mount=target=. \
